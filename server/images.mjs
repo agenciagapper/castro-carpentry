@@ -32,6 +32,7 @@ export async function saveImage(buffer, originalName, member) {
 
   for (const width of widths) {
     await rotated.clone().resize(width).webp({ quality: width >= 1600 ? 68 : 74 }).toFile(path.join(UPLOADS_IMG, `${id}-${width}.webp`));
+    await rotated.clone().resize(width).avif({ quality: 50, effort: 4 }).toFile(path.join(UPLOADS_IMG, `${id}-${width}.avif`));
   }
   await rotated.clone().resize(1200, 630, { fit: 'cover' }).jpeg({ quality: 80, mozjpeg: true }).toFile(path.join(UPLOADS_IMG, `${id}-og.jpg`));
   fs.writeFileSync(path.join(UPLOADS_ORIG, `${id}.${meta.format === 'jpeg' ? 'jpg' : meta.format}`), buffer);
@@ -43,7 +44,10 @@ export async function saveImage(buffer, originalName, member) {
 
 /* Entradas no formato do src/img-manifest.json, para registrar antes do build. */
 export const uploadedManifest = () => Object.fromEntries(
-  db.prepare('SELECT id, w, h, widths FROM images').all().map((r) => [r.id, { w: r.w, h: r.h, widths: JSON.parse(r.widths) }]),
+  db.prepare('SELECT id, w, h, widths FROM images').all().map((r) => {
+    const widths = JSON.parse(r.widths);
+    return [r.id, { w: r.w, h: r.h, widths, avif: fs.existsSync(path.join(UPLOADS_IMG, `${r.id}-${widths[0]}.avif`)) }];
+  }),
 );
 
 /* Where an image is used: blog posts, pages, services and service areas (content is JSON, so the quoted id is searched). */

@@ -57,13 +57,15 @@ export function imgSrc(id, w = 1200) {
   const best = m.widths.find((x) => x >= w) || m.widths.at(-1);
   return `/img/${id}-${best}.webp`;
 }
-export const imgSet = (id) => manifest[id].widths.map((w) => `/img/${id}-${w}.webp ${w}w`).join(', ');
+export const imgSet = (id, ext = 'webp') => manifest[id].widths.map((w) => `/img/${id}-${w}.${ext} ${w}w`).join(', ');
 export const ogImage = (id) => (manifest[id] ? `/img/${id}-og.jpg` : '/img/og-padrao.jpg');
 
 export function img(id, alt, { sizes = '(max-width: 760px) 100vw, 50vw', cls = '', eager = false, priority = false } = {}) {
   const m = manifest[id];
   if (!m) return '';
-  return `<img${cls ? ` class="${cls}"` : ''} src="${imgSrc(id, 1200)}" srcset="${imgSet(id)}" sizes="${sizes}" width="${m.w}" height="${m.h}" alt="${t(alt)}"${eager ? '' : ' loading="lazy"'} decoding="async"${priority ? ' fetchpriority="high"' : ''}>`;
+  const tag = `<img${cls ? ` class="${cls}"` : ''} src="${imgSrc(id, 1200)}" srcset="${imgSet(id)}" sizes="${sizes}" width="${m.w}" height="${m.h}" alt="${t(alt)}"${eager ? '' : ' loading="lazy"'} decoding="async"${priority ? ' fetchpriority="high"' : ''}>`;
+  // AVIF first (about half the bytes); browsers without AVIF fall back to the WebP <img>. CSS gives <picture> display: contents.
+  return m.avif ? `<picture><source type="image/avif" srcset="${imgSet(id, 'avif')}" sizes="${sizes}">${tag}</picture>` : tag;
 }
 
 /* ---------- Icons ---------- */
@@ -156,7 +158,7 @@ function header(active) {
   <header class="header" id="top">
     <div class="container header__inner">
       <a href="/" class="brand" aria-label="${esc(SITE.name)}, home">
-        <img src="/assets/logos/logo-castro-azul-400.png" alt="" width="56" height="56">
+        <img src="/assets/logos/logo-castro-azul-128.png" alt="Castro Finish Carpentry logo" width="56" height="56">
         <span class="brand__text"><strong>Castro</strong><span>Finish Carpentry</span></span>
       </a>
 
@@ -191,7 +193,7 @@ function footer() {
   <footer class="footer">
     <div class="container footer__grid">
       <div class="footer__brand">
-        <img src="/assets/logos/logo-castro-azul-adesivo-400.png" alt="Castro Carpentry logo" width="96" height="97">
+        <img src="/assets/logos/logo-castro-azul-adesivo-240.png" alt="Castro Carpentry logo" width="96" height="97">
         <p class="footer__quote">“${t(g.footer_quote)}”</p>
         <p class="footer__sig">${t(g.footer_signature)}</p>
       </div>
@@ -249,7 +251,7 @@ function trackingHead() {
   const extra = headScripts ? (tr.consent ? `<template data-consent-scripts="head">${headScripts}</template>` : headScripts) : '';
   return `
   <script type="application/json" id="site-tracking">${jsonForScript(ids)}</script>
-  <script src="/js/tracking.js?v=${C.assetVersion || ''}"></script>
+  <script src="/js/tracking.js?v=${C.assetVersion || ''}" defer></script>
   ${extra}`;
 }
 
@@ -268,7 +270,7 @@ function trackingBody() {
 export function layout({ path: p, title, description, active, body, preload = '', schema = [], noindex = false, ogType = 'website', ogImg = '' }) {
   const canonical = abs(p);
   const pre = preload && manifest[preload]
-    ? `\n  <link rel="preload" as="image" href="${imgSrc(preload, 1200)}" imagesrcset="${imgSet(preload)}" imagesizes="100vw" fetchpriority="high">` : '';
+    ? `\n  <link rel="preload" as="image"${manifest[preload].avif ? ' type="image/avif"' : ''} imagesrcset="${imgSet(preload, manifest[preload].avif ? 'avif' : 'webp')}" imagesizes="100vw" fetchpriority="high">` : '';
   const graph = { '@context': 'https://schema.org', '@graph': [businessSchema(), ...schema] };
   const T = t(title);
   const D = t(description);
@@ -355,7 +357,7 @@ export const headFrom = (c, prefix, o = {}) => sectionHead({ eyebrow: c[`${prefi
 export function ctaBand(title = C.global.cta_title, text = C.global.cta_text) {
   return `    <section class="cta-band" aria-label="Get a free estimate">
       <div class="container cta-band__inner">
-        <img src="/assets/logos/logo-castro-azul-adesivo-400.png" alt="" width="96" height="97" class="cta-band__seal">
+        <img src="/assets/logos/logo-castro-azul-adesivo-240.png" alt="" width="96" height="97" class="cta-band__seal">
         <div class="cta-band__copy">
           <h2 class="h2 h2--light">${t(title || C.global.cta_title)}</h2>
           <p>${md(text || C.global.cta_text)}</p>
@@ -396,7 +398,7 @@ export function svcCard(s, linkLabel = 'Learn more') {
             <div class="svc__body">
               <h3 class="svc__title">${t(s.data.name)}</h3>
               <p>${md(s.data.summary)}</p>
-              <a class="svc__link" href="${servicePath(s)}">${linkLabel} ${ARROW}</a>
+              <a class="svc__link" href="${servicePath(s)}">${linkLabel}<span class="visually-hidden"> about ${t(plain(s.data.name).toLowerCase())}</span> ${ARROW}</a>
             </div>
           </article>
 `;
@@ -435,7 +437,7 @@ export function postCard(p) {
               <p class="post-meta">${esc(p.category)} · ${fmtDate(p.date)}</p>
               <h3 class="svc__title"><a class="post-card__link" href="/blog/${esc(p.slug)}/">${esc(p.title)}</a></h3>
               <p>${esc(p.description)}</p>
-              <a class="svc__link" href="/blog/${esc(p.slug)}/" aria-hidden="true" tabindex="-1">Read article ${ARROW}</a>
+              <a class="svc__link" href="/blog/${esc(p.slug)}/" aria-hidden="true" tabindex="-1">Read article<span class="visually-hidden">: ${esc(p.title)}</span> ${ARROW}</a>
             </div>
           </article>
 `;

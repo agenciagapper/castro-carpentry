@@ -57,10 +57,10 @@ export function home(c) {
     <section class="section standard" aria-labelledby="standard-title">
       <div class="container split">
         <div class="collage">
-          ${img(c.standard_img1, c.standard_img1_alt, { cls: 'collage__a' })}
-          ${img(c.standard_img2, c.standard_img2_alt, { cls: 'collage__b' })}
-          ${img(c.standard_img3, c.standard_img3_alt, { cls: 'collage__c' })}
-          <div class="collage__seal" aria-hidden="true"><img src="/assets/logos/logo-castro-azul-adesivo-400.png" alt="" width="120" height="121"></div>
+          ${img(c.standard_img1, c.standard_img1_alt, { cls: 'collage__a', sizes: '(max-width: 960px) 55vw, 28vw' })}
+          ${img(c.standard_img2, c.standard_img2_alt, { cls: 'collage__b', sizes: '(max-width: 960px) 45vw, 22vw' })}
+          ${img(c.standard_img3, c.standard_img3_alt, { cls: 'collage__c', sizes: '(max-width: 960px) 45vw, 22vw' })}
+          <div class="collage__seal" aria-hidden="true"><img src="/assets/logos/logo-castro-azul-adesivo-240.png" alt="" width="120" height="121"></div>
         </div>
         <div class="split__copy">
           <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>${t(c.standard_eyebrow)}</p>
@@ -80,7 +80,7 @@ ${headFrom(c, 'services', { id: 'services-title' })}
 ${C.services.filter((s) => s.data.home_card).map((s) => svcCard(s)).join('')}
           <article class="svc svc--cta">
             <div class="svc__body">
-              <img src="/assets/logos/logo-castro-azul-adesivo-400.png" alt="" width="88" height="89" class="svc__seal">
+              <img src="/assets/logos/logo-castro-azul-adesivo-240.png" alt="" width="88" height="89" class="svc__seal">
               <h3 class="svc__title">${t(c.services_cta_title)}</h3>
               <p>${md(c.services_cta_text)}</p>
               <div class="svc__ctas">
@@ -108,7 +108,7 @@ ${C.services.filter((s) => s.data.home_card).map((s) => svcCard(s)).join('')}
           <a class="btn btn--outline" href="/about-us/">Read our full story ${ARROW}</a>
         </div>
         <figure class="portrait">
-          ${img(c.about_image, c.about_image_alt)}
+          ${img(c.about_image, c.about_image_alt, { sizes: '(max-width: 960px) 92vw, 40vw' })}
           <figcaption class="portrait__tag"><strong>${t(c.about_tag_name)}</strong><span>${t(c.about_tag_role)}</span></figcaption>
         </figure>
       </div>
@@ -155,7 +155,7 @@ ${headFrom(c, 'process', { id: 'process-title' })}
             <a class="btn btn--light" href="/financing-options/">Learn about financing ${ARROW}</a>
           </div>
           <div class="finance-card__media">
-            ${img(c.fin_image, c.fin_image_alt)}
+            ${img(c.fin_image, c.fin_image_alt, { sizes: '(max-width: 960px) 92vw, 40vw' })}
           </div>
         </div>
 

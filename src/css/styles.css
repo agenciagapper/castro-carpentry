@@ -251,7 +251,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .qa p{padding:0 22px 20px;color:var(--ink-muted)}
 
 /* ---------- estimate ---------- */
-.estimate{background:var(--castro-navy-deep) url("../img/roofing-install-drone-800.webp") center/cover;position:relative;isolation:isolate;padding-block:var(--section-y);color:#fff}
+.estimate{background:var(--castro-navy-deep) image-set(url("../img/roofing-install-drone-800.avif") type("image/avif"),url("../img/roofing-install-drone-800.webp") type("image/webp")) center/cover;position:relative;isolation:isolate;padding-block:var(--section-y);color:#fff}
 .estimate::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,33,63,.97) 0%,rgba(0,33,63,.9) 50%,rgba(0,33,63,.82) 100%)}
 .estimate__inner{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(40px,6vw,80px);align-items:center}
 .contact-list{display:grid;gap:14px;margin-top:32px}
@@ -557,3 +557,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .cookie-banner p{margin:0 0 12px}
 .cookie-banner__actions{display:flex;gap:8px;flex-wrap:wrap}
 .link-plain{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+
+/* Responsive images: <picture> wraps <img> for AVIF but must not change the layout */
+picture{display:contents}
+@media (max-width:760px){.estimate{background-image:image-set(url("../img/roofing-install-drone-480.avif") type("image/avif"),url("../img/roofing-install-drone-480.webp") type("image/webp"))}}

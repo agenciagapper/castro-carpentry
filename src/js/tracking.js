@@ -67,14 +67,26 @@
     if (ev.adsLabel && cfg.googleAdsId && window.gtag) window.gtag('event', 'conversion', { send_to: `${cfg.googleAdsId}/${ev.adsLabel}`, ...(data.event_id && { transaction_id: data.event_id }) });
   }
 
-  if (!cfg.consent) { load(); return; }
+  /* Pixel and Google tags weigh ~500 KB. They start after the page has loaded (plus a short idle time) or at the visitor's
+     first interaction, whichever comes first, so they never compete with the photo at the top of the page.
+     Events fired before that (a click on the phone number, a form sent) wait in the queue and go out right after. */
+  const startLater = () => {
+    let done = false;
+    const go = () => { if (done) return; done = true; ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach((ev) => removeEventListener(ev, go)); load(); };
+    ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach((ev) => addEventListener(ev, go, { passive: true, once: true }));
+    const idle = () => (window.requestIdleCallback ? requestIdleCallback(go, { timeout: 2500 }) : setTimeout(go, 1500));
+    if (document.readyState === 'complete') setTimeout(idle, 1500);
+    else addEventListener('load', () => setTimeout(idle, 1500), { once: true });
+  };
+
+  if (!cfg.consent) { startLater(); return; }
 
   /* Cookie notice */
   const ready = (fn) => (document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn) : fn());
   ready(() => {
     const banner = document.querySelector('[data-cookie-banner]');
     const choice = getConsent();
-    if (choice === 'granted') load();
+    if (choice === 'granted') startLater();
     else if (!choice && banner) banner.hidden = false;
     banner?.addEventListener('click', (e) => {
       const b = e.target.closest('[data-consent]');

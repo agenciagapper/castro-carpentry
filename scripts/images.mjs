@@ -29,8 +29,14 @@ for (const file of fs.readdirSync(SRC).filter((f) => /\.(jpe?g|png|webp)$/i.test
     if (fs.existsSync(out) && fs.statSync(out).mtimeMs > fs.statSync(src).mtimeMs) continue;
     await sharp(src).resize(w).webp({ quality: w >= 1600 ? 68 : 74 }).toFile(out);
   }
+  // AVIF: about half the size of WebP at the same visual quality; served first through <picture>.
+  for (const w of widths) {
+    const out = path.join(OUT, `${id}-${w}.avif`);
+    if (fs.existsSync(out) && fs.statSync(out).mtimeMs > fs.statSync(src).mtimeMs) continue;
+    await sharp(src).resize(w).avif({ quality: 50, effort: 6 }).toFile(out);
+  }
   await sharp(src).resize(1200, 630, { fit: 'cover' }).jpeg({ quality: 80, mozjpeg: true }).toFile(path.join(OUT, `${id}-og.jpg`));
-  manifest[id] = { w: meta.width, h: meta.height, widths };
+  manifest[id] = { w: meta.width, h: meta.height, widths, avif: true };
   console.log(id, widths.join(','));
 }
 fs.writeFileSync(MANIFEST, `${JSON.stringify(manifest, null, 2)}\n`);

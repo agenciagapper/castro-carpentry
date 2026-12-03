@@ -133,8 +133,10 @@ app.use(express.static(DIST, {
   dotfiles: 'ignore',
   setHeaders(res, file) {
     const rel = path.relative(DIST, file).replaceAll(path.sep, '/');
-    if (rel.startsWith('img/')) res.set('Cache-Control', 'public, max-age=31536000, immutable');
-    else if (/^(css|js)\//.test(rel)) res.set('Cache-Control', 'public, max-age=3600, must-revalidate');
+    if (rel.startsWith('img/') || rel.startsWith('assets/fonts/')) res.set('Cache-Control', 'public, max-age=31536000, immutable');
+    else if (rel.startsWith('assets/') || rel === 'favicon.ico') res.set('Cache-Control', 'public, max-age=2592000');
+    // CSS and JS are referenced with ?v=<content hash>, so a new version always has a new URL.
+    else if (/^(css|js)\//.test(rel)) res.set('Cache-Control', 'public, max-age=31536000, immutable');
     else res.set('Cache-Control', 'public, max-age=0, must-revalidate');
   },
 }));

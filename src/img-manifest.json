@@ -8,7 +8,8 @@
       1200,
       1600,
       2000
-    ]
+    ],
+    "avif": true
   },
   "aerial-renovated-home": {
     "w": 2000,
@@ -19,7 +20,8 @@
       1200,
       1600,
       2000
-    ]
+    ],
+    "avif": true
   },
   "aerial-roof-chimney": {
     "w": 2000,
@@ -30,7 +32,8 @@
       1200,
       1600,
       2000
-    ]
+    ],
+    "avif": true
   },
   "cedar-cottage-exterior": {
     "w": 1500,
@@ -40,7 +43,8 @@
       800,
       1200,
       1500
-    ]
+    ],
+    "avif": true
   },
   "chatham-deck-railing": {
     "w": 1506,
@@ -50,7 +54,8 @@
       800,
       1200,
       1506
-    ]
+    ],
+    "avif": true
   },
   "cottage-bathroom": {
     "w": 1500,
@@ -60,7 +65,8 @@
       800,
       1200,
       1500
-    ]
+    ],
+    "avif": true
   },
   "cottage-interior-finish": {
     "w": 1500,
@@ -70,7 +76,8 @@
       800,
       1200,
       1500
-    ]
+    ],
+    "avif": true
   },
   "deck-black-railing": {
     "w": 1050,
@@ -79,7 +86,8 @@
       480,
       800,
       1050
-    ]
+    ],
+    "avif": true
   },
   "deck-cable-railing": {
     "w": 1400,
@@ -89,7 +97,8 @@
       800,
       1200,
       1400
-    ]
+    ],
+    "avif": true
   },
   "hero-cape-house": {
     "w": 1920,
@@ -100,7 +109,8 @@
       1200,
       1600,
       1920
-    ]
+    ],
+    "avif": true
   },
   "plymouth-church-gable-housewrap": {
     "w": 1500,
@@ -110,7 +120,8 @@
       800,
       1200,
       1500
-    ]
+    ],
+    "avif": true
   },
   "plymouth-church-ice-water-shield": {
     "w": 1024,
@@ -119,7 +130,8 @@
       480,
       800,
       1024
-    ]
+    ],
+    "avif": true
   },
   "plymouth-church-roofing": {
     "w": 768,
@@ -127,7 +139,8 @@
     "widths": [
       480,
       768
-    ]
+    ],
+    "avif": true
   },
   "plymouth-church-siding-corner": {
     "w": 1500,
@@ -137,7 +150,8 @@
       800,
       1200,
       1500
-    ]
+    ],
+    "avif": true
   },
   "plymouth-church-siding-gable": {
     "w": 1500,
@@ -147,7 +161,8 @@
       800,
       1200,
       1500
-    ]
+    ],
+    "avif": true
   },
   "plymouth-church-window-trim": {
     "w": 1500,
@@ -157,7 +172,8 @@
       800,
       1200,
       1500
-    ]
+    ],
+    "avif": true
   },
   "roofing-drone": {
     "w": 1920,
@@ -168,7 +184,8 @@
       1200,
       1600,
       1920
-    ]
+    ],
+    "avif": true
   },
   "roofing-install-aerial": {
     "w": 1120,
@@ -177,7 +194,8 @@
       480,
       800,
       1120
-    ]
+    ],
+    "avif": true
   },
   "roofing-install-drone": {
     "w": 1920,
@@ -188,7 +206,8 @@
       1200,
       1600,
       1920
-    ]
+    ],
+    "avif": true
   },
   "roofing-new-shingles-aerial": {
     "w": 1120,
@@ -197,7 +216,8 @@
       480,
       800,
       1120
-    ]
+    ],
+    "avif": true
   },
   "roofing-porch-aerial": {
     "w": 1120,
@@ -206,7 +226,8 @@
       480,
       800,
       1120
-    ]
+    ],
+    "avif": true
   },
   "siding-cedar-balcony": {
     "w": 1120,
@@ -215,7 +236,8 @@
       480,
       800,
       1120
-    ]
+    ],
+    "avif": true
   },
   "siding-cedar-gable": {
     "w": 1120,
@@ -224,7 +246,8 @@
       480,
       800,
       1120
-    ]
+    ],
+    "avif": true
   },
   "siding-white-colonial": {
     "w": 1120,
@@ -233,7 +256,8 @@
       480,
       800,
       1120
-    ]
+    ],
+    "avif": true
   },
   "truro-built-in-shelves": {
     "w": 1500,
@@ -243,7 +267,8 @@
       800,
       1200,
       1500
-    ]
+    ],
+    "avif": true
   },
   "truro-door-casing": {
     "w": 1500,
@@ -253,7 +278,8 @@
       800,
       1200,
       1500
-    ]
+    ],
+    "avif": true
   },
   "truro-fireplace": {
     "w": 1125,
@@ -262,7 +288,8 @@
       480,
       800,
       1125
-    ]
+    ],
+    "avif": true
   },
   "truro-interior-framing": {
     "w": 1500,
@@ -272,6 +299,7 @@
       800,
       1200,
       1500
-    ]
+    ],
+    "avif": true
   }
 }
